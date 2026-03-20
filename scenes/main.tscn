@@ -1,0 +1,438 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/collectible.tscn" id="3_collectible"]
+[ext_resource type="PackedScene" path="res://scenes/enemy.tscn" id="4_enemy"]
+
+[sub_resource type="RectangleShape2D" id="rect_wall_h"]
+size = Vector2(2000.0, 40.0)
+
+[sub_resource type="RectangleShape2D" id="rect_wall_v"]
+size = Vector2(40.0, 1200.0)
+
+[sub_resource type="RectangleShape2D" id="rect_pillar"]
+size = Vector2(50.0, 50.0)
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_main")
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="TopBar" type="ColorRect" parent="UI"]
+offset_right = 1280.0
+offset_bottom = 100.0
+color = Color(0.06, 0.06, 0.09, 0.85)
+
+[node name="TitleLabel" type="Label" parent="UI"]
+offset_left = 32.0
+offset_top = 8.0
+offset_right = 600.0
+offset_bottom = 48.0
+theme_override_colors/font_color = Color(0.3, 0.85, 1.0, 1.0)
+theme_override_font_sizes/font_size = 28
+text = "⚡ CRYSTAL RUNNER"
+
+[node name="ProgressLabel" type="Label" parent="UI"]
+offset_left = 32.0
+offset_top = 50.0
+offset_right = 320.0
+offset_bottom = 80.0
+theme_override_colors/font_color = Color(1.0, 0.85, 0.2, 1.0)
+theme_override_font_sizes/font_size = 18
+text = "💎 0 / 0"
+
+[node name="HealthLabel" type="Label" parent="UI"]
+offset_left = 32.0
+offset_top = 76.0
+offset_right = 320.0
+offset_bottom = 100.0
+theme_override_font_sizes/font_size = 18
+text = "❤️❤️❤️"
+
+[node name="TimerLabel" type="Label" parent="UI"]
+offset_left = 960.0
+offset_top = 10.0
+offset_right = 1248.0
+offset_bottom = 42.0
+theme_override_colors/font_color = Color(0.7, 0.7, 0.8, 1.0)
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 2
+text = "⏱ 0.0 s"
+
+[node name="HintLabel" type="Label" parent="UI"]
+offset_left = 960.0
+offset_top = 50.0
+offset_right = 1248.0
+offset_bottom = 80.0
+theme_override_colors/font_color = Color(0.55, 0.55, 0.65, 1.0)
+theme_override_font_sizes/font_size = 13
+horizontal_alignment = 2
+text = ""
+
+[node name="WinPanel" type="ColorRect" parent="UI"]
+visible = false
+offset_left = 290.0
+offset_top = 260.0
+offset_right = 990.0
+offset_bottom = 460.0
+color = Color(0.05, 0.2, 0.1, 0.92)
+
+[node name="WinLabel" type="Label" parent="UI"]
+offset_left = 310.0
+offset_top = 295.0
+offset_right = 970.0
+offset_bottom = 380.0
+theme_override_colors/font_color = Color(0.3, 1.0, 0.4, 1.0)
+theme_override_font_sizes/font_size = 26
+horizontal_alignment = 1
+text = ""
+
+[node name="LosePanel" type="ColorRect" parent="UI"]
+visible = false
+offset_left = 290.0
+offset_top = 260.0
+offset_right = 990.0
+offset_bottom = 460.0
+color = Color(0.25, 0.05, 0.05, 0.92)
+
+[node name="LoseLabel" type="Label" parent="UI"]
+offset_left = 310.0
+offset_top = 295.0
+offset_right = 970.0
+offset_bottom = 380.0
+theme_override_colors/font_color = Color(1.0, 0.35, 0.3, 1.0)
+theme_override_font_sizes/font_size = 26
+horizontal_alignment = 1
+text = ""
+
+[node name="Arena" type="Node2D" parent="."]
+position = Vector2(640.0, 360.0)
+
+[node name="Floor" type="ColorRect" parent="Arena"]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -1000.0
+offset_top = -600.0
+offset_right = 1000.0
+offset_bottom = 600.0
+color = Color(0.08, 0.08, 0.11, 1.0)
+
+[node name="GridH1" type="ColorRect" parent="Arena"]
+offset_left = -990.0
+offset_top = -300.0
+offset_right = 990.0
+offset_bottom = -299.0
+color = Color(0.13, 0.13, 0.16, 1.0)
+
+[node name="GridH2" type="ColorRect" parent="Arena"]
+offset_left = -990.0
+offset_top = -1.0
+offset_right = 990.0
+offset_bottom = 1.0
+color = Color(0.13, 0.13, 0.16, 1.0)
+
+[node name="GridH3" type="ColorRect" parent="Arena"]
+offset_left = -990.0
+offset_top = 299.0
+offset_right = 990.0
+offset_bottom = 300.0
+color = Color(0.13, 0.13, 0.16, 1.0)
+
+[node name="GridV1" type="ColorRect" parent="Arena"]
+offset_left = -500.0
+offset_top = -590.0
+offset_right = -499.0
+offset_bottom = 590.0
+color = Color(0.13, 0.13, 0.16, 1.0)
+
+[node name="GridV2" type="ColorRect" parent="Arena"]
+offset_left = -1.0
+offset_top = -590.0
+offset_right = 1.0
+offset_bottom = 590.0
+color = Color(0.13, 0.13, 0.16, 1.0)
+
+[node name="GridV3" type="ColorRect" parent="Arena"]
+offset_left = 499.0
+offset_top = -590.0
+offset_right = 500.0
+offset_bottom = 590.0
+color = Color(0.13, 0.13, 0.16, 1.0)
+
+[node name="TopWall" type="StaticBody2D" parent="Arena"]
+position = Vector2(0.0, -620.0)
+
+[node name="Visual" type="ColorRect" parent="Arena/TopWall"]
+offset_left = -1000.0
+offset_top = -20.0
+offset_right = 1000.0
+offset_bottom = 20.0
+color = Color(0.18, 0.22, 0.35, 1.0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Arena/TopWall"]
+shape = SubResource("rect_wall_h")
+
+[node name="BottomWall" type="StaticBody2D" parent="Arena"]
+position = Vector2(0.0, 620.0)
+
+[node name="Visual" type="ColorRect" parent="Arena/BottomWall"]
+offset_left = -1000.0
+offset_top = -20.0
+offset_right = 1000.0
+offset_bottom = 20.0
+color = Color(0.18, 0.22, 0.35, 1.0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Arena/BottomWall"]
+shape = SubResource("rect_wall_h")
+
+[node name="LeftWall" type="StaticBody2D" parent="Arena"]
+position = Vector2(-1020.0, 0.0)
+
+[node name="Visual" type="ColorRect" parent="Arena/LeftWall"]
+offset_left = -20.0
+offset_top = -600.0
+offset_right = 20.0
+offset_bottom = 600.0
+color = Color(0.18, 0.22, 0.35, 1.0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Arena/LeftWall"]
+shape = SubResource("rect_wall_v")
+
+[node name="RightWall" type="StaticBody2D" parent="Arena"]
+position = Vector2(1020.0, 0.0)
+
+[node name="Visual" type="ColorRect" parent="Arena/RightWall"]
+offset_left = -20.0
+offset_top = -600.0
+offset_right = 20.0
+offset_bottom = 600.0
+color = Color(0.18, 0.22, 0.35, 1.0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Arena/RightWall"]
+shape = SubResource("rect_wall_v")
+
+[node name="Obstacles" type="Node2D" parent="Arena"]
+
+[node name="Pillar1" type="StaticBody2D" parent="Arena/Obstacles"]
+position = Vector2(-450.0, -300.0)
+
+[node name="Visual" type="ColorRect" parent="Arena/Obstacles/Pillar1"]
+offset_left = -25.0
+offset_top = -25.0
+offset_right = 25.0
+offset_bottom = 25.0
+color = Color(0.22, 0.25, 0.38, 1.0)
+
+[node name="Top" type="ColorRect" parent="Arena/Obstacles/Pillar1"]
+offset_left = -25.0
+offset_top = -25.0
+offset_right = 25.0
+offset_bottom = -18.0
+color = Color(0.3, 0.35, 0.5, 1.0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Arena/Obstacles/Pillar1"]
+shape = SubResource("rect_pillar")
+
+[node name="Pillar2" type="StaticBody2D" parent="Arena/Obstacles"]
+position = Vector2(50.0, -280.0)
+
+[node name="Visual" type="ColorRect" parent="Arena/Obstacles/Pillar2"]
+offset_left = -25.0
+offset_top = -25.0
+offset_right = 25.0
+offset_bottom = 25.0
+color = Color(0.22, 0.25, 0.38, 1.0)
+
+[node name="Top" type="ColorRect" parent="Arena/Obstacles/Pillar2"]
+offset_left = -25.0
+offset_top = -25.0
+offset_right = 25.0
+offset_bottom = -18.0
+color = Color(0.3, 0.35, 0.5, 1.0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Arena/Obstacles/Pillar2"]
+shape = SubResource("rect_pillar")
+
+[node name="Pillar3" type="StaticBody2D" parent="Arena/Obstacles"]
+position = Vector2(500.0, -100.0)
+
+[node name="Visual" type="ColorRect" parent="Arena/Obstacles/Pillar3"]
+offset_left = -25.0
+offset_top = -25.0
+offset_right = 25.0
+offset_bottom = 25.0
+color = Color(0.22, 0.25, 0.38, 1.0)
+
+[node name="Top" type="ColorRect" parent="Arena/Obstacles/Pillar3"]
+offset_left = -25.0
+offset_top = -25.0
+offset_right = 25.0
+offset_bottom = -18.0
+color = Color(0.3, 0.35, 0.5, 1.0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Arena/Obstacles/Pillar3"]
+shape = SubResource("rect_pillar")
+
+[node name="Pillar4" type="StaticBody2D" parent="Arena/Obstacles"]
+position = Vector2(-300.0, 100.0)
+
+[node name="Visual" type="ColorRect" parent="Arena/Obstacles/Pillar4"]
+offset_left = -25.0
+offset_top = -25.0
+offset_right = 25.0
+offset_bottom = 25.0
+color = Color(0.22, 0.25, 0.38, 1.0)
+
+[node name="Top" type="ColorRect" parent="Arena/Obstacles/Pillar4"]
+offset_left = -25.0
+offset_top = -25.0
+offset_right = 25.0
+offset_bottom = -18.0
+color = Color(0.3, 0.35, 0.5, 1.0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Arena/Obstacles/Pillar4"]
+shape = SubResource("rect_pillar")
+
+[node name="Pillar5" type="StaticBody2D" parent="Arena/Obstacles"]
+position = Vector2(200.0, 150.0)
+
+[node name="Visual" type="ColorRect" parent="Arena/Obstacles/Pillar5"]
+offset_left = -25.0
+offset_top = -25.0
+offset_right = 25.0
+offset_bottom = 25.0
+color = Color(0.22, 0.25, 0.38, 1.0)
+
+[node name="Top" type="ColorRect" parent="Arena/Obstacles/Pillar5"]
+offset_left = -25.0
+offset_top = -25.0
+offset_right = 25.0
+offset_bottom = -18.0
+color = Color(0.3, 0.35, 0.5, 1.0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Arena/Obstacles/Pillar5"]
+shape = SubResource("rect_pillar")
+
+[node name="Pillar6" type="StaticBody2D" parent="Arena/Obstacles"]
+position = Vector2(-400.0, 300.0)
+
+[node name="Visual" type="ColorRect" parent="Arena/Obstacles/Pillar6"]
+offset_left = -25.0
+offset_top = -25.0
+offset_right = 25.0
+offset_bottom = 25.0
+color = Color(0.22, 0.25, 0.38, 1.0)
+
+[node name="Top" type="ColorRect" parent="Arena/Obstacles/Pillar6"]
+offset_left = -25.0
+offset_top = -25.0
+offset_right = 25.0
+offset_bottom = -18.0
+color = Color(0.3, 0.35, 0.5, 1.0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Arena/Obstacles/Pillar6"]
+shape = SubResource("rect_pillar")
+
+[node name="Pillar7" type="StaticBody2D" parent="Arena/Obstacles"]
+position = Vector2(-700.0, -50.0)
+
+[node name="Visual" type="ColorRect" parent="Arena/Obstacles/Pillar7"]
+offset_left = -25.0
+offset_top = -25.0
+offset_right = 25.0
+offset_bottom = 25.0
+color = Color(0.22, 0.25, 0.38, 1.0)
+
+[node name="Top" type="ColorRect" parent="Arena/Obstacles/Pillar7"]
+offset_left = -25.0
+offset_top = -25.0
+offset_right = 25.0
+offset_bottom = -18.0
+color = Color(0.3, 0.35, 0.5, 1.0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Arena/Obstacles/Pillar7"]
+shape = SubResource("rect_pillar")
+
+[node name="Pillar8" type="StaticBody2D" parent="Arena/Obstacles"]
+position = Vector2(700.0, 350.0)
+
+[node name="Visual" type="ColorRect" parent="Arena/Obstacles/Pillar8"]
+offset_left = -25.0
+offset_top = -25.0
+offset_right = 25.0
+offset_bottom = 25.0
+color = Color(0.22, 0.25, 0.38, 1.0)
+
+[node name="Top" type="ColorRect" parent="Arena/Obstacles/Pillar8"]
+offset_left = -25.0
+offset_top = -25.0
+offset_right = 25.0
+offset_bottom = -18.0
+color = Color(0.3, 0.35, 0.5, 1.0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Arena/Obstacles/Pillar8"]
+shape = SubResource("rect_pillar")
+
+[node name="Collectibles" type="Node2D" parent="Arena"]
+
+[node name="Collectible1" parent="Arena/Collectibles" instance=ExtResource("3_collectible")]
+position = Vector2(-700.0, -380.0)
+
+[node name="Collectible2" parent="Arena/Collectibles" instance=ExtResource("3_collectible")]
+position = Vector2(-220.0, -240.0)
+
+[node name="Collectible3" parent="Arena/Collectibles" instance=ExtResource("3_collectible")]
+position = Vector2(300.0, -320.0)
+
+[node name="Collectible4" parent="Arena/Collectibles" instance=ExtResource("3_collectible")]
+position = Vector2(700.0, 120.0)
+
+[node name="Collectible5" parent="Arena/Collectibles" instance=ExtResource("3_collectible")]
+position = Vector2(80.0, 280.0)
+
+[node name="Collectible6" parent="Arena/Collectibles" instance=ExtResource("3_collectible")]
+position = Vector2(-640.0, 260.0)
+
+[node name="Collectible7" parent="Arena/Collectibles" instance=ExtResource("3_collectible")]
+position = Vector2(850.0, -400.0)
+
+[node name="Collectible8" parent="Arena/Collectibles" instance=ExtResource("3_collectible")]
+position = Vector2(-150.0, 450.0)
+
+[node name="Enemies" type="Node2D" parent="Arena"]
+
+[node name="Enemy1" parent="Arena/Enemies" instance=ExtResource("4_enemy")]
+position = Vector2(-420.0, -40.0)
+speed = 130.0
+
+[node name="Enemy2" parent="Arena/Enemies" instance=ExtResource("4_enemy")]
+position = Vector2(520.0, -120.0)
+speed = 145.0
+
+[node name="Enemy3" parent="Arena/Enemies" instance=ExtResource("4_enemy")]
+position = Vector2(260.0, 340.0)
+speed = 160.0
+
+[node name="Enemy4" parent="Arena/Enemies" instance=ExtResource("4_enemy")]
+position = Vector2(-800.0, 400.0)
+speed = 135.0
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+
+[node name="BGMusic" type="AudioStreamPlayer" parent="."]
+volume_db = 0.0
+
+[node name="SFXCollect" type="AudioStreamPlayer" parent="."]
+volume_db = -2.0
+
+[node name="SFXWin" type="AudioStreamPlayer" parent="."]
+volume_db = -2.0
+
+[node name="SFXLose" type="AudioStreamPlayer" parent="."]
+volume_db = -2.0
+
+[node name="SFXHit" type="AudioStreamPlayer" parent="."]
+volume_db = -4.0

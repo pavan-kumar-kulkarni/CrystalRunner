@@ -1,0 +1,12 @@
+# Godot 4 import/cache data
+.godot/
+
+# Mono/.NET build outputs (unused for this project, but safe to ignore)
+.mono/
+data_*/
+export.cfg
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
